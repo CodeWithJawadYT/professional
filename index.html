@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portfolio – Muhammad Jawad Panhwer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--orange:#ff9500;--orange-light:#ffb340;--bg:#0a0a0a;--bg2:#111111;--bg3:#161616;--text:#ffffff;--muted:#888888;--nav-h:64px}
+    html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;min-height:100vh;overflow-x:hidden}
+    nav{position:sticky;top:0;z-index:100;height:var(--nav-h);background:rgba(10,10,10,0.9);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,149,0,0.15);display:flex;align-items:center;justify-content:space-between;padding:0 20px}
+    .logo img{width:44px;height:44px;border-radius:50%;border:2px solid var(--orange);object-fit:cover;cursor:pointer;transition:border-color .25s}
+    .logo img:hover{border-color:#fff}
+    .nav-links{display:none;list-style:none;gap:4px}
+    .nav-links li a{text-decoration:none;color:var(--text);font-size:15px;padding:6px 12px;border-radius:6px;cursor:pointer;transition:color .2s,background .2s}
+    .nav-links li a:hover{color:var(--orange);background:rgba(255,149,0,0.08)}
+    .nav-links li.active a{color:var(--orange);font-weight:700}
+    .hire-nav{background:var(--orange);color:#fff;padding:8px 16px;border-radius:6px;font-family:"Syne",sans-serif;font-weight:700;font-size:14px;cursor:pointer;border:none;transition:background .2s,color .2s;white-space:nowrap}
+    .hire-nav:hover{background:#fff;color:var(--orange)}
+    .hamburger{display:flex;flex-direction:column;gap:5px;cursor:pointer;padding:6px;border-radius:6px;transition:background .2s}
+    .hamburger:hover{background:rgba(255,149,0,0.1)}
+    .hamburger span{display:block;width:24px;height:2px;background:var(--orange);border-radius:2px;transition:transform .3s,opacity .3s}
+    .hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+    .hamburger.open span:nth-child(2){opacity:0}
+    .hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+    .mobile-menu{position:fixed;top:var(--nav-h);left:0;right:0;background:var(--bg2);border-bottom:1px solid rgba(255,149,0,0.2);transform:translateY(-110%);transition:transform .35s cubic-bezier(.4,0,.2,1);z-index:99;padding:16px 20px 24px}
+    .mobile-menu.open{transform:translateY(0)}
+    .mobile-menu ul{list-style:none;display:flex;flex-direction:column;gap:4px}
+    .mobile-menu ul li a{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--text);font-size:16px;padding:12px 14px;border-radius:10px;cursor:pointer;transition:color .2s,background .2s}
+    .mobile-menu ul li a:hover,.mobile-menu ul li.active a{color:var(--orange);background:rgba(255,149,0,0.08)}
+    .mobile-menu .m-hire{margin-top:16px;width:100%;background:var(--orange);color:#fff;border:none;border-radius:10px;padding:14px;font-family:"Syne",sans-serif;font-weight:700;font-size:16px;cursor:pointer;transition:background .2s}
+    .mobile-menu .m-hire:hover{background:var(--orange-light)}
+    .page{display:none;animation:fadeIn .4s ease}
+    .page.active{display:block}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+    @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,149,0,.2)}50%{box-shadow:0 0 0 8px rgba(255,149,0,0)}}
+    @keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+    .section{padding:48px 20px}
+    .section-title{font-family:"Syne",sans-serif;font-size:22px;font-weight:800;color:#fff;margin-bottom:24px;display:flex;align-items:center;gap:10px}
+    .section-title::after{content:"";flex:1;height:1px;background:rgba(255,149,0,.2)}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:10px;font-family:"Syne",sans-serif;font-weight:700;font-size:15px;cursor:pointer;border:2px solid transparent;transition:all .25s;text-decoration:none}
+    .btn-primary{background:var(--orange);color:#fff;border-color:var(--orange)}
+    .btn-primary:hover{background:transparent;color:var(--orange)}
+    .btn-secondary{background:transparent;color:var(--orange);border-color:var(--orange)}
+    .btn-secondary:hover{background:var(--orange);color:#fff}
+    .tag{background:rgba(255,149,0,.1);border:1px solid rgba(255,149,0,.25);color:var(--orange-light);border-radius:6px;padding:3px 10px;font-size:12px;font-weight:500}
+    footer{padding:32px 20px;border-top:1px solid rgba(255,149,0,.12);text-align:center;color:var(--muted);font-size:13px}
+    footer span{color:var(--orange)}
+    .hero{padding:48px 20px 70px;position:relative}
+    .hero::before{content:"";position:absolute;top:-80px;left:-80px;width:420px;height:420px;background:radial-gradient(circle,rgba(255,149,0,.12) 0%,transparent 70%);pointer-events:none}
+    .hero-inner{display:flex;flex-direction:column;align-items:center;gap:40px;position:relative;z-index:1}
+    .hero-image-wrap{order:-1;position:relative;width:200px;height:200px;flex-shrink:0}
+    .hero-image-wrap::before{content:"";position:absolute;inset:-16px;border-radius:50%;border:2px dashed rgba(255,149,0,.45);animation:spin 12s linear infinite}
+    .hero-image-wrap::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(255,149,0,.2);box-shadow:0 0 32px rgba(255,149,0,.18),inset 0 0 20px rgba(255,149,0,.06)}
+    .hero-photo{width:200px;height:200px;border-radius:50%;object-fit:cover;object-position:center top;border:3px solid var(--orange);display:block;position:relative;z-index:1;box-shadow:0 0 0 6px rgba(255,149,0,.08),0 20px 60px rgba(0,0,0,.6),0 0 80px rgba(255,149,0,.12);transition:transform .4s,box-shadow .4s}
+    .hero-photo:hover{transform:scale(1.04);box-shadow:0 0 0 8px rgba(255,149,0,.12),0 24px 70px rgba(0,0,0,.7),0 0 100px rgba(255,149,0,.2)}
+    .photo-badge{position:absolute;bottom:6px;right:-4px;z-index:2;background:var(--bg2);border:1.5px solid var(--orange);border-radius:20px;padding:5px 10px;font-size:11px;font-weight:700;font-family:"Syne",sans-serif;color:var(--orange);white-space:nowrap;display:flex;align-items:center;gap:5px;box-shadow:0 4px 16px rgba(0,0,0,.5)}
+    .photo-badge-dot{width:7px;height:7px;background:#22c55e;border-radius:50%;animation:blink 1.4s ease infinite}
+    .img-corner{position:absolute;width:8px;height:8px;background:var(--orange);border-radius:50%;opacity:.7;z-index:2}
+    .img-corner.tl{top:-4px;left:14px}.img-corner.tr{top:14px;right:-4px}
+    .hero-text{flex:1;text-align:center}
+    .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,149,0,.1);border:1px solid rgba(255,149,0,.35);color:var(--orange-light);border-radius:100px;padding:8px 16px;font-size:13px;font-weight:500;margin-bottom:24px;animation:pulse 2.5s ease infinite}
+    .badge-dot{width:8px;height:8px;background:var(--orange);border-radius:50%;animation:blink 1.4s ease infinite}
+    .greeting{font-size:18px;color:var(--muted);font-style:italic;margin-bottom:8px}
+    .hero-name{font-family:"Syne",sans-serif;font-size:clamp(28px,7vw,48px);font-weight:800;line-height:1.1;color:#fff;margin-bottom:8px}
+    .hero-role{font-family:"Syne",sans-serif;font-size:clamp(20px,5vw,36px);font-weight:700;color:var(--orange);margin-bottom:16px}
+    .hero-desc{color:#999;font-size:15px;line-height:1.7;max-width:480px;font-style:italic;margin:0 auto 32px}
+    .cta-row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,149,0,.15);border-top:1px solid rgba(255,149,0,.15);border-bottom:1px solid rgba(255,149,0,.15)}
+    .stat-item{background:var(--bg);padding:24px 16px;text-align:center}
+    .stat-num{font-family:"Syne",sans-serif;font-size:28px;font-weight:800;color:var(--orange);display:block}
+    .stat-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:4px;display:block}
+    .skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+    .skill-chip{background:var(--bg2);border:1px solid rgba(255,149,0,.15);border-radius:10px;padding:14px 16px;font-size:14px;font-weight:500;color:#ccc;display:flex;align-items:center;gap:10px;transition:border-color .2s,color .2s}
+    .skill-chip:hover{border-color:var(--orange);color:#fff}
+    .skill-chip .dot{width:8px;height:8px;background:var(--orange);border-radius:50%;flex-shrink:0}
+    .services-grid{display:grid;grid-template-columns:1fr;gap:16px}
+    .service-card{background:var(--bg2);border:1px solid rgba(255,149,0,.15);border-radius:14px;padding:28px 24px;transition:border-color .25s,transform .25s}
+    .service-card:hover{border-color:var(--orange);transform:translateY(-4px)}
+    .service-icon{font-size:36px;margin-bottom:14px;display:block}
+    .service-title{font-family:"Syne",sans-serif;font-size:18px;font-weight:700;color:#fff;margin-bottom:8px}
+    .service-desc{color:#999;font-size:14px;line-height:1.7}
+    .service-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+    .about-photo-wrap{display:flex;justify-content:center;margin-bottom:36px}
+    .about-photo{width:140px;height:140px;border-radius:50%;object-fit:cover;border:3px solid var(--orange);box-shadow:0 0 40px rgba(255,149,0,.2)}
+    .about-bio{color:#aaa;font-size:15px;line-height:1.8;margin-bottom:28px}
+    .about-bio span{color:var(--orange);font-weight:600}
+    .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:32px}
+    .info-item{background:var(--bg2);border:1px solid rgba(255,149,0,.12);border-radius:10px;padding:14px}
+    .info-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+    .info-value{font-size:14px;color:#fff;font-weight:500}
+    .skill-bars{display:flex;flex-direction:column;gap:16px}
+    .skill-row-top{display:flex;justify-content:space-between;margin-bottom:6px}
+    .skill-name{font-size:14px;font-weight:500;color:#ddd}
+    .skill-pct{font-size:13px;color:var(--orange);font-weight:700}
+    .bar-bg{background:rgba(255,149,0,.1);border-radius:4px;height:6px;overflow:hidden}
+    .bar-fill{height:100%;background:linear-gradient(90deg,var(--orange),var(--orange-light));border-radius:4px}
+    .portfolio-grid{display:grid;grid-template-columns:1fr;gap:20px}
+    .project-card{background:var(--bg2);border:1px solid rgba(255,149,0,.12);border-radius:14px;overflow:hidden;transition:border-color .25s,transform .25s}
+    .project-card:hover{border-color:var(--orange);transform:translateY(-4px)}
+    .project-thumb{width:100%;height:160px;background:linear-gradient(135deg,#1a1a1a,#222);display:flex;align-items:center;justify-content:center;font-size:52px;border-bottom:1px solid rgba(255,149,0,.1)}
+    .project-body{padding:20px}
+    .project-title{font-family:"Syne",sans-serif;font-size:17px;font-weight:700;color:#fff;margin-bottom:6px}
+    .project-desc{color:#999;font-size:13px;line-height:1.6;margin-bottom:14px}
+    .project-links{display:flex;gap:10px}
+    .proj-btn{flex:1;text-align:center;text-decoration:none;padding:9px;border-radius:8px;font-size:13px;font-family:"Syne",sans-serif;font-weight:700;transition:all .2s}
+    .proj-btn.live{background:var(--orange);color:#fff}
+    .proj-btn.live:hover{background:var(--orange-light)}
+    .proj-btn.code{background:transparent;color:var(--orange);border:1.5px solid var(--orange)}
+    .proj-btn.code:hover{background:var(--orange);color:#fff}
+    .contact-info{display:flex;flex-direction:column;gap:12px;margin-bottom:36px}
+    .contact-item{background:var(--bg2);border:1px solid rgba(255,149,0,.12);border-radius:12px;padding:16px 18px;display:flex;align-items:center;gap:14px;text-decoration:none;transition:border-color .2s}
+    .contact-item:hover{border-color:var(--orange)}
+    .contact-icon{font-size:24px;flex-shrink:0}
+    .contact-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
+    .contact-value{font-size:14px;color:#fff;font-weight:500}
+    .form-group{margin-bottom:16px}
+    .form-group label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px;font-weight:500}
+    .form-group input,.form-group textarea{width:100%;background:var(--bg2);border:1px solid rgba(255,149,0,.15);border-radius:10px;padding:13px 16px;color:#fff;font-family:"DM Sans",sans-serif;font-size:15px;outline:none;transition:border-color .2s}
+    .form-group input::placeholder,.form-group textarea::placeholder{color:#555}
+    .form-group input:focus,.form-group textarea:focus{border-color:var(--orange)}
+    .form-group textarea{min-height:130px;resize:vertical}
+    .form-submit{width:100%;background:var(--orange);color:#fff;border:none;border-radius:10px;padding:15px;font-family:"Syne",sans-serif;font-weight:700;font-size:16px;cursor:pointer;transition:background .2s}
+    .form-submit:hover{background:var(--orange-light)}
+    .form-success{display:none;text-align:center;padding:24px;color:#22c55e;font-size:16px;font-weight:600;border:1px solid rgba(34,197,94,.2);border-radius:12px;background:rgba(34,197,94,.05);margin-top:12px}
+    @media(min-width:600px){
+      nav{padding:0 36px}.hero{padding:60px 36px 80px}.section{padding:56px 36px}footer{padding:40px 36px}
+      .hero-image-wrap{width:230px;height:230px}.hero-photo{width:230px;height:230px}
+      .skills-grid{grid-template-columns:repeat(3,1fr)}.services-grid{grid-template-columns:repeat(2,1fr)}
+      .portfolio-grid{grid-template-columns:repeat(2,1fr)}.stat-num{font-size:36px}
+    }
+    @media(min-width:900px){
+      .hamburger{display:none}.nav-links{display:flex}.mobile-menu{display:none}
+      nav{padding:0 48px}.hero{padding:80px 48px 100px}.section{padding:64px 48px}footer{padding:48px}
+      .skills-grid{grid-template-columns:repeat(4,1fr)}.services-grid{grid-template-columns:repeat(3,1fr)}.portfolio-grid{grid-template-columns:repeat(3,1fr)}
+      .hero-inner{flex-direction:row;align-items:center;justify-content:space-between;gap:64px}
+      .hero-text{order:1;text-align:left}.hero-desc{margin:0 0 32px}.cta-row{justify-content:flex-start}
+      .hero-image-wrap{order:2;width:280px;height:280px}.hero-photo{width:280px;height:280px}
+      .about-inner{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+      .about-photo-wrap{margin-bottom:0;justify-content:flex-start}.about-photo{width:200px;height:200px}
+      .contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo"><img src="image.png" alt="Logo" onclick="showPage('home')"/></div>
+  <ul class="nav-links">
+    <li id="nav-home" class="active"><a onclick="showPage('home')">🏠 Home</a></li>
+    <li id="nav-services"><a onclick="showPage('services')">🛠 Services</a></li>
+    <li id="nav-about"><a onclick="showPage('about')">👤 About Me</a></li>
+    <li id="nav-portfolio"><a onclick="showPage('portfolio')">💼 Portfolio</a></li>
+    <li id="nav-contact"><a onclick="showPage('contact')">✉️ Contact</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:12px">
+    <button class="hire-nav" onclick="showPage('contact')">Hire Me</button>
+    <div class="hamburger" id="ham" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <ul>
+    <li id="mnav-home" class="active"><a onclick="showPage('home');closeMenu()">🏠 Home</a></li>
+    <li id="mnav-services"><a onclick="showPage('services');closeMenu()">🛠 Services</a></li>
+    <li id="mnav-about"><a onclick="showPage('about');closeMenu()">👤 About Me</a></li>
+    <li id="mnav-portfolio"><a onclick="showPage('portfolio');closeMenu()">💼 Portfolio</a></li>
+    <li id="mnav-contact"><a onclick="showPage('contact');closeMenu()">✉️ Contact Me</a></li>
+  </ul>
+  <button class="m-hire" onclick="showPage('contact');closeMenu()">⚡ Hire Me on Upwork</button>
+</div>
+
+<!-- HOME -->
+<div id="page-home" class="page active">
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <div class="badge"><span class="badge-dot"></span>⚡ Available for Freelance Work on Upwork</div>
+        <p class="greeting">Hi, I am</p>
+        <h1 class="hero-name">Muhammad Jawad<br/>Panhwer</h1>
+        <p class="hero-role">Full Stack Web Developer</p>
+        <p class="hero-desc">I craft modern, performant web applications from front to back. Passionate about clean code, great UX, and turning ideas into reality.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" onclick="showPage('contact')">⚡ Hire Me</a>
+          <a id="cvBtn" href="#" download="Muhammad_Jawad_Panhwer_CV.pdf" class="btn btn-secondary">📄 Download CV</a>
+        </div>
+      </div>
+      <div class="hero-image-wrap">
+        <span class="img-corner tl"></span><span class="img-corner tr"></span>
+        <img src="image.png" alt="Muhammad Jawad Panhwer" class="hero-photo"/>
+        <div class="photo-badge"><span class="photo-badge-dot"></span>Available</div>
+      </div>
+    </div>
+  </section>
+  <div class="stats">
+    <div class="stat-item"><span class="stat-num">3+</span><span class="stat-label">Months Exp.</span></div>
+    <div class="stat-item"><span class="stat-num">20+</span><span class="stat-label">Projects</span></div>
+    <div class="stat-item"><span class="stat-num">0</span><span class="stat-label">Clients</span></div>
+  </div>
+  <section class="section">
+    <h2 class="section-title">Tech Stack</h2>
+    <div class="skills-grid">
+      <div class="skill-chip"><span class="dot"></span>HTML / CSS</div>
+      <div class="skill-chip"><span class="dot"></span>JavaScript</div>
+      <div class="skill-chip"><span class="dot"></span>React.js</div>
+      <div class="skill-chip"><span class="dot"></span>Node.js</div>
+      <div class="skill-chip"><span class="dot"></span>Express.js</div>
+      <div class="skill-chip"><span class="dot"></span>MongoDB</div>
+      <div class="skill-chip"><span class="dot"></span>Tailwind CSS</div>
+      <div class="skill-chip"><span class="dot"></span>Git & GitHub</div>
+    </div>
+  </section>
+  <footer>Made with <span>♥</span> by <span>Muhammad Jawad Panhwer</span> &nbsp;·&nbsp; 2026</footer>
+</div>
+
+<!-- SERVICES -->
+<div id="page-services" class="page">
+  <section class="section">
+    <h2 class="section-title">My Services</h2>
+    <div class="services-grid">
+      <div class="service-card"><span class="service-icon">🌐</span><div class="service-title">Frontend Development</div><div class="service-desc">Pixel-perfect, responsive UIs with smooth animations and great UX across all devices.</div><div class="service-tags"><span class="tag">React.js</span><span class="tag">HTML/CSS</span><span class="tag">Tailwind</span></div></div>
+      <div class="service-card"><span class="service-icon">⚙️</span><div class="service-title">Backend Development</div><div class="service-desc">Scalable REST APIs and server-side logic with Node.js and Express. Clean, secure, fast.</div><div class="service-tags"><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">REST API</span></div></div>
+      <div class="service-card"><span class="service-icon">🗄️</span><div class="service-title">Database Design</div><div class="service-desc">Efficient database architecture using MongoDB. Schema design, indexing, and optimization.</div><div class="service-tags"><span class="tag">MongoDB</span><span class="tag">Mongoose</span><span class="tag">NoSQL</span></div></div>
+      <div class="service-card"><span class="service-icon">📱</span><div class="service-title">Responsive Design</div><div class="service-desc">Mobile-first websites that look stunning on every screen — phone, tablet, or desktop.</div><div class="service-tags"><span class="tag">Mobile First</span><span class="tag">CSS Grid</span><span class="tag">Flexbox</span></div></div>
+      <div class="service-card"><span class="service-icon">🔗</span><div class="service-title">Full Stack Apps</div><div class="service-desc">End-to-end web apps with auth, dashboards, CRUD operations, and deployment.</div><div class="service-tags"><span class="tag">MERN Stack</span><span class="tag">JWT Auth</span><span class="tag">Full Stack</span></div></div>
+      <div class="service-card"><span class="service-icon">🚀</span><div class="service-title">Deployment & Hosting</div><div class="service-desc">Getting your project live on Vercel, Netlify, or Railway with custom domain setup.</div><div class="service-tags"><span class="tag">Vercel</span><span class="tag">Netlify</span><span class="tag">Railway</span></div></div>
+    </div>
+  </section>
+  <footer>Made with <span>♥</span> by <span>Muhammad Jawad Panhwer</span> &nbsp;·&nbsp; 2026</footer>
+</div>
+
+<!-- ABOUT -->
+<div id="page-about" class="page">
+  <section class="section">
+    <h2 class="section-title">About Me</h2>
+    <div class="about-inner">
+      <div>
+        <div class="about-photo-wrap"><img src="image.png" alt="Muhammad Jawad Panhwer" class="about-photo"/></div>
+        <p class="about-bio">Hey! I'm <span>Muhammad Jawad Panhwer</span>, a passionate Full Stack Web Developer from Pakistan. I love building modern web apps that are fast, responsive, and visually great.<br/><br/>I have <span>3+ months</span> of hands-on experience, working on real-world projects and continuously learning. Always excited for new challenges!</p>
+        <div class="info-grid">
+          <div class="info-item"><div class="info-label">Name</div><div class="info-value">Muhammad Jawad</div></div>
+          <div class="info-item"><div class="info-label">Location</div><div class="info-value">Pakistan 🇵🇰</div></div>
+          <div class="info-item"><div class="info-label">Experience</div><div class="info-value">3+ Months</div></div>
+          <div class="info-item"><div class="info-label">Status</div><div class="info-value" style="color:#22c55e">✅ Available</div></div>
+          <div class="info-item"><div class="info-label">Projects</div><div class="info-value">20+ Done</div></div>
+          <div class="info-item"><div class="info-label">Freelance</div><div class="info-value">Upwork ⚡</div></div>
+        </div>
+        <a class="btn btn-primary" onclick="showPage('contact')" style="width:100%;justify-content:center">✉️ Contact Me</a>
+      </div>
+      <div>
+        <h3 class="section-title" style="font-size:18px">Skill Levels</h3>
+        <div class="skill-bars">
+          <div><div class="skill-row-top"><span class="skill-name">HTML / CSS</span><span class="skill-pct">90%</span></div><div class="bar-bg"><div class="bar-fill" style="width:90%"></div></div></div>
+          <div><div class="skill-row-top"><span class="skill-name">JavaScript</span><span class="skill-pct">80%</span></div><div class="bar-bg"><div class="bar-fill" style="width:80%"></div></div></div>
+          <div><div class="skill-row-top"><span class="skill-name">React.js</span><span class="skill-pct">75%</span></div><div class="bar-bg"><div class="bar-fill" style="width:75%"></div></div></div>
+          <div><div class="skill-row-top"><span class="skill-name">Node.js / Express</span><span class="skill-pct">70%</span></div><div class="bar-bg"><div class="bar-fill" style="width:70%"></div></div></div>
+          <div><div class="skill-row-top"><span class="skill-name">MongoDB</span><span class="skill-pct">72%</span></div><div class="bar-bg"><div class="bar-fill" style="width:72%"></div></div></div>
+          <div><div class="skill-row-top"><span class="skill-name">Tailwind CSS</span><span class="skill-pct">85%</span></div><div class="bar-bg"><div class="bar-fill" style="width:85%"></div></div></div>
+          <div><div class="skill-row-top"><span class="skill-name">Git & GitHub</span><span class="skill-pct">78%</span></div><div class="bar-bg"><div class="bar-fill" style="width:78%"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer>Made with <span>♥</span> by <span>Muhammad Jawad Panhwer</span> &nbsp;·&nbsp; 2026</footer>
+</div>
+
+<!-- PORTFOLIO -->
+<div id="page-portfolio" class="page">
+  <section class="section">
+    <h2 class="section-title">My Projects</h2>
+    <div class="portfolio-grid">
+      <div class="project-card"><div class="project-thumb">🛒</div><div class="project-body"><div class="project-title">E-Commerce Store</div><div class="project-desc">Full-stack shopping app with cart, auth, and payment integration. MERN stack.</div><div class="service-tags" style="margin-bottom:14px"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">MongoDB</span></div><div class="project-links"><a href="#" class="proj-btn live">🌐 Live</a><a href="#" class="proj-btn code">💻 Code</a></div></div></div>
+      <div class="project-card"><div class="project-thumb">📝</div><div class="project-body"><div class="project-title">Task Manager App</div><div class="project-desc">Productivity app with drag-and-drop tasks, user auth, and real-time updates.</div><div class="service-tags" style="margin-bottom:14px"><span class="tag">React</span><span class="tag">Express</span><span class="tag">JWT</span></div><div class="project-links"><a href="#" class="proj-btn live">🌐 Live</a><a href="#" class="proj-btn code">💻 Code</a></div></div></div>
+      <div class="project-card"><div class="project-thumb">💬</div><div class="project-body"><div class="project-title">Chat Application</div><div class="project-desc">Real-time messaging using Socket.io with rooms, online status, and history.</div><div class="service-tags" style="margin-bottom:14px"><span class="tag">Socket.io</span><span class="tag">Node.js</span><span class="tag">React</span></div><div class="project-links"><a href="#" class="proj-btn live">🌐 Live</a><a href="#" class="proj-btn code">💻 Code</a></div></div></div>
+      <div class="project-card"><div class="project-thumb">🌦️</div><div class="project-body"><div class="project-title">Weather Dashboard</div><div class="project-desc">Weather app with location search, 7-day forecast via OpenWeather API.</div><div class="service-tags" style="margin-bottom:14px"><span class="tag">React</span><span class="tag">API</span><span class="tag">CSS</span></div><div class="project-links"><a href="#" class="proj-btn live">🌐 Live</a><a href="#" class="proj-btn code">💻 Code</a></div></div></div>
+      <div class="project-card"><div class="project-thumb">📊</div><div class="project-body"><div class="project-title">Admin Dashboard</div><div class="project-desc">Analytics dashboard with charts, data tables, user management & dark mode.</div><div class="service-tags" style="margin-bottom:14px"><span class="tag">React</span><span class="tag">Chart.js</span><span class="tag">Tailwind</span></div><div class="project-links"><a href="#" class="proj-btn live">🌐 Live</a><a href="#" class="proj-btn code">💻 Code</a></div></div></div>
+      <div class="project-card"><div class="project-thumb">🍕</div><div class="project-body"><div class="project-title">Food Delivery App</div><div class="project-desc">Restaurant listing & food ordering with cart, tracking, and payment UI.</div><div class="service-tags" style="margin-bottom:14px"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">MongoDB</span></div><div class="project-links"><a href="#" class="proj-btn live">🌐 Live</a><a href="#" class="proj-btn code">💻 Code</a></div></div></div>
+    </div>
+  </section>
+  <footer>Made with <span>♥</span> by <span>Muhammad Jawad Panhwer</span> &nbsp;·&nbsp; 2026</footer>
+</div>
+
+<!-- CONTACT -->
+<div id="page-contact" class="page">
+  <section class="section">
+    <h2 class="section-title">Contact Me</h2>
+    <div class="contact-inner">
+      <div>
+        <p style="color:#999;font-size:15px;line-height:1.7;margin-bottom:24px">Got a project? Let's build something amazing together! ⚡</p>
+        <div class="contact-info">
+          <a href="mailto:jawadpanhwer746@gmail.com" class="contact-item"><span class="contact-icon">📧</span><div><div class="contact-label">Email</div><div class="contact-value">jawadpanhwer746@gmail.com</div></div></a>
+          <a href="https://wa.me/923151082775" target="_blank" class="contact-item"><span class="contact-icon">📱</span><div><div class="contact-label">WhatsApp</div><div class="contact-value">+92 315 1082775</div></div></a>
+          <a href="tel:+923151082775" class="contact-item"><span class="contact-icon">☎️</span><div><div class="contact-label">Phone</div><div class="contact-value">+92 315 1082775</div></div></a>
+          <a href="https://www.linkedin.com/in/jawad-panhwer-668634402/" target="_blank" class="contact-item"><span class="contact-icon">💼</span><div><div class="contact-label">LinkedIn</div><div class="contact-value">linkedin.com/in/jawad-panhwer</div></div></a>
+          <a href="https://upwork.com" target="_blank" class="contact-item"><span class="contact-icon">⚡</span><div><div class="contact-label">Upwork</div><div class="contact-value">Muhammad Jawad Panhwer</div></div></a>
+          <a href="https://github.com" target="_blank" class="contact-item"><span class="contact-icon">🐙</span><div><div class="contact-label">GitHub</div><div class="contact-value">github.com/jawad</div></div></a>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:#fff;margin-bottom:20px">Send a Message</h3>
+        <div id="contactForm">
+          <div class="form-group"><label>Your Name</label><input type="text" id="fname" placeholder="e.g. Ahmed Khan"/></div>
+          <div class="form-group"><label>Email Address</label><input type="email" id="femail" placeholder="ahmed@example.com"/></div>
+          <div class="form-group"><label>Subject</label><input type="text" id="fsubject" placeholder="Project discussion..."/></div>
+          <div class="form-group"><label>Message</label><textarea id="fmessage" placeholder="Tell me about your project..."></textarea></div>
+          <button class="form-submit" onclick="submitForm()">🚀 Send Message</button>
+        </div>
+        <div class="form-success" id="formSuccess">✅ Shukriya bhai! Jald reply karunga! 🔥</div>
+      </div>
+    </div>
+  </section>
+  <footer>Made with <span>♥</span> by <span>Muhammad Jawad Panhwer</span> &nbsp;·&nbsp; 2026</footer>
+</div>
+
+<script>
+  // ── CV embedded as base64 ──
+  const CV_B64 = "JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUiAvRjMgNCAwIFIKPj4KZW5kb2JqCjIgMCBvYmoKPDwKL0Jhc2VGb250IC9IZWx2ZXRpY2EgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YxIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKMyAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYS1Cb2xkIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GMiAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjQgMCBvYmoKPDwKL0Jhc2VGb250IC9aYXBmRGluZ2JhdHMgL05hbWUgL0YzIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNSAwIG9iago8PAovQ29udGVudHMgOSAwIFIgL01lZGlhQm94IFsgMCAwIDU5NS4yNzU2IDg0MS44ODk4IF0gL1BhcmVudCA4IDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iago2IDAgb2JqCjw8Ci9QYWdlTW9kZSAvVXNlTm9uZSAvUGFnZXMgOCAwIFIgL1R5cGUgL0NhdGFsb2cKPj4KZW5kb2JqCjcgMCBvYmoKPDwKL0F1dGhvciAoYW5vbnltb3VzKSAvQ3JlYXRpb25EYXRlIChEOjIwMjYwNTI1MDUzNDExKzAwJzAwJykgL0NyZWF0b3IgKGFub255bW91cykgL0tleXdvcmRzICgpIC9Nb2REYXRlIChEOjIwMjYwNTI1MDUzNDExKzAwJzAwJykgL1Byb2R1Y2VyIChSZXBvcnRMYWIgUERGIExpYnJhcnkgLSBcKG9wZW5zb3VyY2VcKSkgCiAgL1N1YmplY3QgKHVuc3BlY2lmaWVkKSAvVGl0bGUgKHVudGl0bGVkKSAvVHJhcHBlZCAvRmFsc2UKPj4KZW5kb2JqCjggMCBvYmoKPDwKL0NvdW50IDEgL0tpZHMgWyA1IDAgUiBdIC9UeXBlIC9QYWdlcwo+PgplbmRvYmoKOSAwIG9iago8PAovRmlsdGVyIFsgL0FTQ0lJODVEZWNvZGUgL0ZsYXRlRGVjb2RlIF0gL0xlbmd0aCA3MjY0Cj4+CnN0cmVhbQpHYiE7aWdOKSg9UCd1ZiY1ZkNaO0dcbWdYPnU+aGM9ZjA0MGtkRFptU3ImaSQ8alA2J0wkbiliL14nMSxPNUVXMWpUVDxxJ1prZmQtY1FqXSRFKDI4OjFlJjwuK2hLLnI2R2ZPP0VDM21hLTVlRFZrdTVYM2RHJ00/aTAtTEgkKzNhWC4uSVhXPmJmSDRJXjJCLm1rK2ZnUC9mVkRzRVNWWUVtYDlEckldU0giWC9BOlZQMl9XPUklWWRnTWpgXm02JXFQZkNoIWdrJVZHMmBGZF1RPkE4Y3MvRGtbcEJTTjkwUGJOJ1o3XSpwclxnZlVvYSo2SW9QNjtrWkVeVG5UZ1M4SGovX0U/bHU2UDxwX0hFJFtWOUlpZy8rbWRrJGkyJURkYVIiVWI5V2ROTTFPM10uLnEnKSE7JypiXnVsSXBzMDRYSUdLIyVHSllVMm9zXjtDKDhELDlFPjo4dWtOYWBZOz5PZDUwazc3JEEnOjlTSXNkMS1BPypHNSg0P01MJVgjOEQkYzY5Uz8wPiVJMEdPInIpZTVFY1hzYVJjX1VebyhmRWwvLCpTOykvT1dfZF1LWjMuaUIrOmV1UiVlWjBUPUNVPGtfYTBqNlluW3BtPmwtPiIqKylBczBVPkstXSJPTkApPDM5bDwiKiE6ZkNpMkQ4YmQ5JVwrQTNmJHVeW3AmJlcvP1luJGVWYE9YVTNyKnI+JlAwZ1duQTRzU3A0LWZGVS1JaShvMV8qN3MxKDZyV1UlQFNRIW1uYElRQzxEK1NqPFgyLjBAIjlKUV8/TWlbJm1vbTInanJBK0MwNTkzVV5LKFRMNCEoa2wpVFMoVDtrYiwxSiNJITxbbzIhUCZgSSw5amdII2E4aD0mNWxLNHFoRyxRaSUkclFyVTZPJCpYOkRTR21Cck9SQVhyTnVLTmZsJk41U2MvazdTOFhuRDYkUVVkSEQwNWk+PkAlbUNCS0JuRnRsRV4kYDkmME8/UScxQ2c1QGgrZippSD9qR3JOXG5hVkRYPDE+LUxvcUQtT0IkMktlWSlXM09EJlsoYEQhTWU1cy5GK2txczdBZCVqVklIUS4jVlolOCFqWkJfWUM4MEs9ZiRBMW1EPGVYZyZOayN1Tz5DMihPTGtNPGdeJGkvRG0hU05lXCRRK0pkRmdtdW9hUmkjclc7cTNsZmQlKklUQlBQXTU0S1AjPEJ1OVRYPEElJCFYcj5nWDtyQU1qXD9ocTZNZChkT05obUtMcTlSKydeMHEiUF4ySDBMOWVVcUM7aFYtV1VzVT1eSUtoYSNCZ0smbVspaDUwNnVXWl9xbjksW0MiXV1uSyxxQ2BBLmtHbDdHZGVeKi5HWVghKFpYL0Q8LUFPIycnUUZAKG5jKFNkYyN1RERRUF8odSNUOCU2VF1SImtvcHJTQVFESFZxYzpqY1hecTZDYmw2UHBZSjcwWmx1ciQrTTsrVERcNUFDRXRHOW4tV1IuZlAiUmpnPkNxcDw3QkJnOkUoQEMqPilUPTxuZExCPEo1bTJeYV0+MWRaJmpWSChDI10jPWstWTY4IWVbMTopRys6IyNWS2s0UXIiY21OMURaVV1zNylDKGQ1bTsrXyQ1NGQhW21HclFNaltzYEI8U1ImKCpUVSdtWCdmLm5wMz03LztHIkBXQkVPTGtmIWJVXS4jVD8uY1JYOCRTO1swcik3MidaL1dnSVEkOUJGYTZeUyIuV3BsP1BoKm1pU3VrPEBvallOU1Z1JDs2YSoxQTtfUnRfTyNTSFM8NjdWSUZlMCMmaSNRXlRxSj1mRnElMVdGVEYvPkUzTUVoOV8uVmtxMiRVLz9dITNJOVladXVdZyJWQS4wTT8tPTJBN2kkPTEpKSg1Xzx1VTQrai4mZC5DPjJhSSMjNmpRVDUiZkJdM1hxbWxDbCJuNCpRdVxkXG1DJGBvUkZLciFmc09PPU0mWEgrLDQ5TlZydDVmKzsyKG5cVj9jbCZZc0tNa0YmKCNvdCdDTV5uWic7LSZXUXI0PyYxQGA6RzZDUGQxKHRtVCdaIWY/Jzo/MTEpZG1ITjVDKCUpSCNJOlhXJWI6NDZpM0xjJjZiW2hGJyRfYCNGXlFgXSlnYTo7S1gqPTJxQjhEb0xFST82PC8pITEiYzBQN0A7JSZDVE41JWdKWj9jLkZlVHMrTiIhL1JjM19rbytcXzNXME1xamovIzQjVG9nPG47clFucipTXTg7MVZoWmoqYG5Db2MlWz0oMjJNQXNOVDpJJy81OXAkVG1lbCosPmJIUUBENmghKFF1Sl1oS3AnUG5pPU1mPDZQKGFKOGlQTSdaSCM8VWdMKEM4KiJWYSVkImA2L0JWOEFbTS9XSC5aJlBdaiEqVkA4QyNLVyNWU0AnWDYzXyxeT0ldUTcxYDBaIW5hPzs9QERbI0RKTj0jW15CVy0ha0lnUy9FOGJMLGZDS05SWDUvL0VMaz1JI1Q4IjpzODo1SU1qUURsVVNpaEkuKldRKWtvQjQvPC9EW3VnMnJAVSVjNTc+Y2onKi5nZ1dNQ05sTlMwZClcUEItXVFkY106ZCRnJl40IzMocVVCY1IyVz9ucDtnNks5bGQ2V0NtdV5Ab2sxYj9oXldYKCUuTDoxZllodEthIjw5KCkrQGJpZGouSkFDTjRqZktDcy51MmNtaC1EcEdFXz9YJ2hvTShBdC9hQERBOGFmblApMFsmaktOSmc+Ul9ONFAxY2MwVSNyKWNYVlhYaERfZjcpRF1vaFhfTmZnYm5oUllQMFUpZiJqRkdnOVZpMDEtcyMvSUREV3NDNmUvdDZwLk0pbnVRNFVHJHVjdUxeZF5MQkM/bVREJ044YT9mbyxMTnUrLmBNcXBaIzlpSXRlIjwtLSkxOURLISlJWVxSI2E5NFk1Qk46YiJnRS1mLTlCRVBDUEFjcj1JJWw4PWlfVj4/bScocSREUSc5UXJYO3JhaitMQTYmSCtUJTpsTT8hdEBmQkMhOnFcXGluOSU/WForbCZeKloqPShlM1hkXzgwcjtRSVZCIVE7L1tDUEFjcjFpYWBlbXRfOVdNLW9dbUE8OT1gWD5yV25dTk5Ncl1EQiI7SzdvVT1EU25WKCUjUTRjPiFFP0tfSzpTRy1CV24oNVRBSzNDKls3LSpGaj4oOnEtaTpLNXItNyheJFNXbHRmJFRaa2Bxcj4yVXBhZj8+ajxZc0UvVkQhZjhGKmcqXFVXOyQ0NEhdVF0mPiRrTDgzNCo8ITkzcTFpJXBTPDNZc1Ricz1jSlBWImYmPTE0OERCX3BmXWUscEZxNio0RU4jUmI6Zz8mYjxuXmRrJidSbk87WDcjX3M4XXE5TGZ0LyZoQ3VROiVXVWZbK0lpPCkuNiVHJEtjKlwyNF1VW2o2SiV1Wk9JKWM9cy1MU0paaVRjMVY0ZEsjLUEnN1szJm4oNylEXW9oWGZAZDs1UUg7RlEodTpCNW8iMVBPO3FqZTglLSY2Q3VeRUd1Y1U7XTxJS0tgLmtKN1paaEViJGk/aC0pc0FGYE5ySFB1PltDXFYuKnRINXBCYFtHQFhhZTYiV0NsI2NrdGVeWW1MLixTSnJlKltTX1UxPTslY2ctI2c/SVJHJCo/OWRYS2QkRjgkVSgvMVxuWSUyL1lcSCdTTSxtTGZiKyhLUlk2O0QlSW9AQyRQVllzKyJmNydQXU8/UCdwYCIlY2c/U3Q8JSdzJWdMYU42TVFfSDVhS10qREpDRE1lbFZBOEYyO2dSaXBXODsoXjZmJXFYZzVpcSlOXVo/UXIqRlhVbVMzWm1lPjQ5TCZHcV9KIjNvTVFVWCgsWUAkOEhwMC5DNj5pImpwM2o5TTlyP0E2MVMhK040UGUiZ1lOWEBzTEpaOjg/XDtmQms7aTREUXUvaG9zMEo9Ry1nKU42SF1QbjQlOmFHJWNPa1giajFIP28zJTgtaVx1Mz9dL1JjKmJEUihDODh0dUZcXykicm1QVidIRHBfIixQI3I7XXBYUzMzLU1fTEtjNEFcZS1NN2dfOyFuVk1kbiNAKV1gW0RGaSUuXyI9bkc1LmIlXilTJzkvOSdMVz1cMEoqUkVQNVdZbEplVDAyK05XLF9OOShXWDQsblI0P2FrZlpuZ3A1X1lLQ1ApSyZKPUFoJDUmT1tqIW1qNkN1XzAtWDZoTVltV1loN3I3cyg0Rj9nIUsqN0IzbEBzIUlnTTBnZ1YxTzNzcjovVC82OzxaUWtvUU9RWUtaZTNVL2lCV0JFYVE0MSYwPU9Eb1lFM2EiJiZCb1NqcUdCRTVIW0dTT2VvJiRUQkRCKkhYUy4kLDJHPyxnYm9BclNXclM4aklMcj48WyUmYUQuKFdLMXFYL29kYkIuXVtFRkcsRlpyNShqYCQhOD80XzlbSD1NVkVqS0ElSFNgQEZuKD8ycylnP25iRmRmXCg4RyVzWV8nUTdwJiNYLmxoMGtpLVZuKl9II19GQEgpPkA0UjxqdDgocihjS2R1M2JKXk4vZjc2Z0NnOkhvM1lAcE9MbCVLWUMiUE9wR0xwJS1tSzMyJmJlOEg/REosOlNlWCkzPWpqcUFxRD1WXylnUEUvSUksWUU8QHMtcD5rZV4rMGdCWUtzSHVKKmJBaHRkJFFlUGZHLjsjOmIjbVhIXT06JiNzNCxtaGQ+cldscEk/cF9jZGJ1WVJlJF5gInNMbDJaR2I+U25xMmhlK1hGQTI5dWAxViRnJkUxQ2grOTY7bCg3QmVkallLcGdOQTUuO2A+I2Y/MGFSKjtuUkdVQTY7QjheVidvPz1ZYzRFby9yMzFDJzo/amtWQCFAZEBCaUhaMjRrI2wsZz5cPC5ybitsOGxvOE00SUVkZmRpWUlAVEZwI3UoIiIycU5pcTo7bTRCPlNhUScuLVRANG1ZL1AjUlJecUUrVGcxIU5JIW9GSkYnajpkQD1nVT5kJWs5b2xEVTorOyFaQj5TYVEnLi1SSmxqPjEia11lRllGWmUtL0tVa1RHbiNxQWZaXFBBKWlwNUxBR1AuVzo7SSw6SldXUnBcOVhCRDg5WD1qQSYiJiE0U0tcPjhaWD5RNSRLSSEkQTNsRCouN0wrOjZBX1VDIl5Ka2guI0Q0UTRPJksiMWI0TjxiTnFAVjRiIkojUzowNUhrcWtWMVNaVigxJTsmLU1EJFxyR1FqTTZYOVVMTC8yMEVaaSNdV1tTS1BoTEowJTpZXGAmYTkqQ1ouV1lfMkpuaVlhKmorTF5uJTZGPitAVCtcRCMtLjVwQnQtPGtVSGR0aVtKN19TOG9fWls6SldIQzJEPGtZIXFPNixKNGZjTiw+QVhYcCxBPT1oIkdlYjtebGtEYTFSS1xtaDxaIlU4WjFETTIlO00/YjxnZFArMm82Z2NNLVY4ZWMlPSVvLnVdLylsb2FQcklpVHIpRD0rbmdSSD9HUW80ZTNlQj9wJE1LOVVWLm89RU5jXUJrWTxpQiovSz5dWXEvZy05XyhfZy90aSxNOzQtW05kaTlxUk5xVTxWOjhMZ1QjUj5vXUJgYXFzLTBkL3BlLCopTV0+aUY7KWdFWy5TQkVXakE2LmxxWl9xbnAqUVkjMkghOC90O3FFZGRYdG5eciRbU0A2SiJbSGd1MW5AaSJub1hlPDByTlJgajJEPUdJYUBCYkRFKzJibjVmXkptOVgrXTwsZ2UpQipBPipmYyUoSF1lRnBxXF9hXEg+aDVsdSpeN15pIi9VQ2Y0Qk8qXSxaR0RWJW4ybVRzVjAhbUA6Y2xmOC9UIjw7cWhyTDVLYjRKRE5ibzxxXihJWGNncmQqXUw3LFwzRiJsViFyOUJvXXNTODUnJ0VNI1IiJjsjYF0nTlYpKWZQK08uInNvJ2InYVtQWGhAPlUrKCdOSmUpVHRoZCZIbFQ5JjskI2VSJTREY2tIRGMvIVlcNShdbltgY0dMX1c9QXA4XSgqVzl0VGhdUmkpRTNiJiZmIzY8QkpUJV1NJ25EJzhnWSljaDhlXHAxRmI4KnFRbz5KXi5SJGY7WCRTTDtLdTIhRiNzNkQ2ZkhAMSo+PUI4OmNWViZIayksYidvODJUNCQsWWRPJExUZGszW10qLUtyTWZzVSdjWVxCZiMtPjw6VFxBZStXPyJgVExUSD5sbXM9KiJQR2REQEpHZFJPNnA9SGk8KldlImJzYEI8UFkkQ1wyT1BdUWpBOj9YSiFSJT5rV1hbWjVfaW9CRjVTWWkyVnNbc0lRKyVoR25wWXU+OV8/ZEdwWTxua2xIXCNhSVBgJzpBSWs4Nz1lKipDdGllYk9UNkhNKHNgV0tyJCFLQFAiSz1CPWxTWTU2VnRqcFtdTC9oXTBAP2lNRFNZcCkmSjhnYEdfXDZOP0dDYz5GcmhqO2tAa14lXHRkQj0+Vyo+aXMiSUNxbnBoPiZnLSZRYFhSJTxjJnEhSWhkaEhqIz9jZVk2RXJpU1cjVHBYUnNZRWtcVTI1NVg9KzVKT0Q7ZGI/PTBXWE9NUXFhVmNwcmo5OEhnayZNVmVeXywuKkRFRTRVXFBkUEElL1JgbysrTFxvS0FiPGBqV1c2KFY7M2FYdV1rXjBUbyhKYz0yJ01LOilCSk46Oj5sXTtjQztdRWZJKzxvMjRnP1FadCxHNGJASWQ/aitCN2JHSFlPIj5gVURpRU46Ry1CRDY8KlY4NjpjdFs8U0c/TzxuLSZbOSJfN0s+Y2VLSShTQHBObFQkJmRoQE5BbmsxbTJtS2BKaCYtYkBSdDYlOiJRUEcmIjciLDAoNEElI3JtQjdNXUdfQG9zOFgxXiJhJFpWQDVyUjlUYHQhKSdAYFVKPFg0S3BEMF4zS0pJQz47cipIIW1gZGxTbkYxKk45LTVKUkFiSFVuSDp0Q0srSC1wOEVqMiRrLGMoZicsUzNmTVxXUUsjR203cihMbF5PWzFJMnA+akdOPk50VzByWHBzIW1RM1dZcmVYMzhrXShRMCVgSiViLFxuZldaPiswLlVNM0ddR0U5I1A9WSlEYnA9Mk5HdFw8PTo+YTM0SlxVU0lLTl5ccjUhPiNrVChfMnRhUkQmKTl0MidlSUtBaUhCbCp0PyxcRk4jKzxBPDNULiVeXTExYm8kayI2Qk1hZExpQkQ8cGJJbVEwIjUhLSddcTdoQGp1TSpWOlltVFpPSzQxZ11acEpDbVxNPWQtZCVOTSRbcWdgMjw1SGlyS2BQTypVI20sK1Nyal9NMDhCMVJTcSlxKyJPSkc7LTtaPE02ImNARDJGRFhEImlAbU4yJiIvNlE/TkMrKFVrUWQnYDRoZ0ZfVUJZRmYlbzFiVXI+KVFiR0xnRDtcXCdhZydbW04sWidXZGJrMkElcz1PRyhiTjBLJVssVHEtNVlNI2hxMmFcWS5UMSojPDkmUG1ndGQrTjtiLTY1OjJLJm06QVpSVTpYNS5nWypIPzQxVTtFXUpnSiZFaHI0ZDlIO0wsZz0qNlhNYjErVXQnVSlHTjIiSEdUdVBCYGsvUi47MHVWM2JwUzJaLWNnOC0xP2heRVMqI15HLVpaMTRsXzNwKTQoYHUqa0BpL1RWbjtSZVBlKCYuY2BBSVdPRT91amU5cXAzOTxAVjkqNDk5TD9eTU5mX3JPMVxfUWtZcE8+Tk5RWz04NTc2ZlxDaGQzSiNFM2QwbkRldC1UQS50Z2ZSa1U2Y081R2UuPiloMWk3U2dJOlJaIkgzVS9SOUM0Z0Q9Jj9GXGJuO2ovZExnLSdJPDBnU1NuUkFxVz0jIjdON2ssR2ciM25fNmhVci1LaXEuZDZnczIvcGhdOTtXYDtxUnFKK2RqUFY0LVlvSG4rNys+UVlkLCdkJEc5OSpXPlgoYWw9JmVPKy0+citRKkssZGRacSZKT0psNChkI3NFXmpFJDhyOiJfLFFmTyspPmxlRz9nTnNJJllha2piaXJPVVJERCMmQ2Q9WSREND5gcGldb0E0XTYibkNjM25dbFdyNlMyMm5xSjYsOSZXTzQ8MXExVCNodSJlPTEyLFpYdSU3Sms6dUZQbE8uaz5iLVA/OC8naTdsMCJtP2k0SiU+SjArRWwlZF1aUTknbUQoLUtDVlpZImowLEZpXlU9KyhxSSdobWFsXUxhbEM7Qm05KTNQKyhKa0lSOVlfc2xFKDxYJDlXY0AxM0U+U2xuXHE8Yk90RkpLZjwhMU5ERkFhODpQYGczSjJGWF1OZ0gxbXMrPSJKVk9rTEdWI2wwI3Npbj9TK2Qsczk9V0hbLXBGIVpXKmBZSUxNcGtzYGFoJS5HXXBnTUdFMGc4I2RbZW9uJGVkbVg0P0ooXFthUjNbRUkkW1xWYENEXSg2XDVhSHF0QnJWYnFlZWEjL3RJUTtecG5xRjlcZyFucmo/Sz1cRzdxRmcmbVpSKzlMRzJKSiVWallUZUFaYXJQLFg1P3JAdWsqIyEzSjdVMG9WTGRMKHFMbj4hJmwxJVxUYGBwZGFfWSZnImhaL0goRXB0OjI3bVU8ZEk+LVNOcVcvU2MhJWU4TCwmN1o+NmAzLDM7Pl9LQWFddUozTlIlNmFcbWs5c3NgaEUyZ11wYEQsSy1nZGlbdTBpKUkmaE05b00nSyNrZkoiXWBtUDgwXXRNKUc8cTU+b29XZlh1UG9CNEBQMS89YVxTKyFzUlhaYyFJLkFyKnIhSFlaTzFZIjE0U0dDXiZBTkQ6UipdUlducXM+JUxgYDV0Vz09STw4c3JvMk4lJ0U7YUkoREtfTVVzUVNXdEguXk0mXkc8Pm45Z1xeM0M2P0ooQCs4aHNcI0pvREd1QmkmNFA8USRNUFwqJ3JBQltHXk5qcCRKK1VWU202JzcuLGswPDZKYG8zTSVhaW8wdGdBNWJySTRQaFxTLzlnYyVTK1RmV0VUVVU0S2NXTCknJF4xcGxkVW9XP1wqPWUvISkjOyNGXVotTSkuSC9UbyRwPlktZyw+byJCYz8+Ui82Sjh1bEI2VWlMQVgoLTRtPjZEWDBNTCpVbVJaVS0yVDBpWCtdLj8/cUJlN0drMjUnZmM6RjQnLl0+TVZfYU8mK0IuOiVkITVsTVRJXUlYMF0iVCJjaTZLZE1USyxpPTBBMDZgclVERSlQLG4zImErUDtMPHBQOlRjWDhTTCJPJDZjZWBgK2k0SWQ9YixiPVouYlFQMWlsVStnbjlYPCgrbCNNS0xKK0FLbF8uRCRtI0lAOzYuT1dLLypgZy0yXktTKWo7L0VrWFZCPzYyTFJAYGYuM0haY1VLOmt0Kj01PEVDTlpmJ1JUNC9cOFxAaytONmBwKFNUUEwrQ2lNN0pWa0NUYmVKPTZbWVhjXnNYbkk/Y1RvRFBbdUhVXTddT2F0OFhgPCEiUDo4bENASytVckspYGpZUlouakpNSCpxZDdeKmdHVCFPbmAycGdyXUtaNmhPcCYpNG9cS0NiNkFoP3NjIUNSPF4hZGQ1aFYnZ2BjOVg7QjA8YlYpVjQ3TixhYTdxLCVESjo4TCRRU0FMLjE8OEsxOzs5Pig8VnQoM0c6KmgoM1dbJyhCWlFQNkg9VzA0TDoxNGkoYCVIJjxrSD4rOlxiZGZDbCNxQ1w0NW8tTUozT1FGXj4wcEJsU10/IXFAPipwM3AjNUMyMydBTVheYW4lcWpBNm1rcTE0I15WYGJULTZISj5cNmopOi81Sz86aUpYWThibiU6NT9hbEwmNT45LiZSZn4+ZW5kc3RyZWFtCmVuZG9iagp4cmVmCjAgMTAKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDYxIDAwMDAwIG4gCjAwMDAwMDAxMTIgMDAwMDAgbiAKMDAwMDAwMDIxOSAwMDAwMCBuIAowMDAwMDAwMzMxIDAwMDAwIG4gCjAwMDAwMDA0MTQgMDAwMDAgbiAKMDAwMDAwMDYxNyAwMDAwMCBuIAowMDAwMDAwNjg1IDAwMDAwIG4gCjAwMDAwMDA5NDYgMDAwMDAgbiAKMDAwMDAwMTAwNSAwMDAwMCBuIAp0cmFpbGVyCjw8Ci9JRCAKWzw0ZjFlZjU0ZWY5YTliMGMxMTY1OTQ1ZjJhZGQ2YjY3ZD48NGYxZWY1NGVmOWE5YjBjMTE2NTk0NWYyYWRkNmI2N2Q+XQolIFJlcG9ydExhYiBnZW5lcmF0ZWQgUERGIGRvY3VtZW50IC0tIGRpZ2VzdCAob3BlbnNvdXJjZSkKCi9JbmZvIDcgMCBSCi9Sb290IDYgMCBSCi9TaXplIDEwCj4+CnN0YXJ0eHJlZgo4MzYwCiUlRU9GCg==";
+
+  // Set CV download button
+  document.getElementById('cvBtn').href = 'data:application/pdf;base64,' + CV_B64;
+
+  const pages=['home','services','about','portfolio','contact'];
+  function showPage(id){
+    pages.forEach(p=>{
+      document.getElementById('page-'+p).classList.remove('active');
+      document.getElementById('nav-'+p).classList.remove('active');
+      const mn=document.getElementById('mnav-'+p);
+      if(mn) mn.classList.remove('active');
+    });
+    document.getElementById('page-'+id).classList.add('active');
+    document.getElementById('nav-'+id).classList.add('active');
+    const mn=document.getElementById('mnav-'+id);
+    if(mn) mn.classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function toggleMenu(){
+    document.getElementById('ham').classList.toggle('open');
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+  function closeMenu(){
+    document.getElementById('ham').classList.remove('open');
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+  function submitForm(){
+    const n=document.getElementById('fname').value.trim();
+    const e=document.getElementById('femail').value.trim();
+    const m=document.getElementById('fmessage').value.trim();
+    if(!n||!e||!m){alert('Bhai! Naam, email aur message zaroor bharo!');return;}
+    document.getElementById('contactForm').style.display='none';
+    document.getElementById('formSuccess').style.display='block';
+  }
+</script>
+</body>
+</html>
